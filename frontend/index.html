@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex · Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="auth">
+  <section class="auth__brand">
+    <svg class="ball" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#14213d" stroke-width="6"/>
+      <path d="M4 50a46 46 0 0 1 92 0z" fill="#9d0c24" stroke="#14213d" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M4 50h92" stroke="#14213d" stroke-width="6"/>
+      <circle cx="50" cy="50" r="13" fill="#fff" stroke="#14213d" stroke-width="6"/>
+      <circle cx="50" cy="50" r="5" fill="#f5b700"/>
+    </svg>
+    <div>
+      <h1>Tu Pokédex personal</h1>
+      <p>Entra para buscar Pokémon por nombre o número, con datos en vivo de PokéAPI.</p>
+    </div>
+  </section>
+
+  <section class="auth__panel">
+    <div class="auth__box">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
+        <button class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="form-register">Crear cuenta</button>
+      </div>
+
+      <div id="message" role="status" aria-live="polite" hidden></div>
+
+      <form id="form-login" novalidate aria-labelledby="tab-login">
+        <label>Correo electrónico
+          <input type="email" name="email" autocomplete="email" required>
+          <span class="field-error" data-for="email"></span>
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" autocomplete="current-password" required>
+          <span class="field-error" data-for="password"></span>
+        </label>
+        <button class="btn" type="submit">Iniciar sesión</button>
+      </form>
+
+      <form id="form-register" novalidate hidden aria-labelledby="tab-register">
+        <div class="row">
+          <label>Nombre
+            <input name="first_name" autocomplete="given-name" maxlength="60" required>
+            <span class="field-error" data-for="first_name"></span>
+          </label>
+          <label>Apellido
+            <input name="last_name" autocomplete="family-name" maxlength="60" required>
+            <span class="field-error" data-for="last_name"></span>
+          </label>
+        </div>
+        <label>Correo electrónico
+          <input type="email" name="email" autocomplete="email" required>
+          <span class="field-error" data-for="email"></span>
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" autocomplete="new-password" required>
+          <span class="hint">Mínimo 8 caracteres, con letras y números.</span>
+          <span class="field-error" data-for="password"></span>
+        </label>
+        <label>Confirmar contraseña
+          <input type="password" name="confirm_password" autocomplete="new-password" required>
+          <span class="field-error" data-for="confirm_password"></span>
+        </label>
+        <button class="btn" type="submit">Crear cuenta</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

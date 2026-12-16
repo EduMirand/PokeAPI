@@ -1,0 +1,18 @@
+# Entornos virtuales y caché de Python / pytest
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+backend/.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Bases de datos locales y variables de entorno
+backend/.env
+.env
+backend/*.db
+backend/*.sqlite3
+*.db
+*.sqlite3
+
+# Carpetas/archivos inyectados por agentes o herramientas locales
+.github/modernize/

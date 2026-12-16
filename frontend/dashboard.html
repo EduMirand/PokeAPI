@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#14213d" stroke-width="7"/>
+      <path d="M4 50a46 46 0 0 1 92 0z" fill="#9d0c24" stroke="#14213d" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M4 50h92" stroke="#14213d" stroke-width="7"/>
+      <circle cx="50" cy="50" r="13" fill="#fff" stroke="#14213d" stroke-width="7"/>
+    </svg>
+    Pokédex
+  </div>
+  <div class="topbar__user">
+    <span id="user-name"></span>
+    <button class="btn btn--ghost" id="logout">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="search">
+    <h2>Busca un Pokémon</h2>
+    <label for="q" class="hint">Por nombre (parcial) o número, por ejemplo «char» o «25».</label>
+    <input id="q" type="search" placeholder="pikachu" autocomplete="off">
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="grid" id="grid" aria-busy="false"></section>
+
+  <nav class="pager" id="pager" hidden aria-label="Paginación">
+    <button class="btn" id="prev">Anterior</button>
+    <span id="page-info"></span>
+    <button class="btn" id="next">Siguiente</button>
+  </nav>
+</main>
+
+<dialog id="modal" aria-labelledby="m-title"></dialog>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
