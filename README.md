@@ -73,7 +73,7 @@ python --version
 ### 1. Abrir el proyecto
 
 ```powershell
-cd "C:\Users\eduar\Desktop\UJAP\7mo_semestre\lenguaje de programcion\pokeapp"
+cd "C:\pokeapp"
 ```
 
 ### 2. Crear el entorno virtual
@@ -89,12 +89,6 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Si PowerShell impide la activación, permite temporalmente scripts para la terminal actual:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
 
 ### 4. Instalar dependencias
 
@@ -379,29 +373,5 @@ pokeapp/
         ├── auth.js          # Interacción de autenticación
         └── dashboard.js     # Búsqueda y modal
 ```
-
-## Solución de problemas
-
-### `python` no se reconoce
-
-Instala Python y marca la opción **Add Python to PATH**, luego abre una terminal nueva.
-
-### `No module named uvicorn`
-
-Asegúrate de estar dentro de `backend`, tener activado `.venv` y haber ejecutado:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### No carga la página
-
-Comprueba que el servidor sigue ejecutándose y prueba:
-
-```text
-http://127.0.0.1:8000/api/health
-```
-
-### Error al consultar Pokémon
 
 Comprueba tu conexión a Internet. El servidor necesita acceso a `https://pokeapi.co`.
