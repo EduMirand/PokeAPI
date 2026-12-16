@@ -15,7 +15,6 @@ Aplicación web desarrollada con **FastAPI**, **SQLAlchemy**, **SQLite**, HTML, 
 - [Base de datos](#base-de-datos)
 - [Pruebas](#pruebas)
 - [Estructura del proyecto](#estructura-del-proyecto)
-- [Solución de problemas](#solución-de-problemas)
 
 ## Qué hace el sistema
 
@@ -57,10 +56,9 @@ La petición sigue este orden:
 
 ## Requisitos
 
-- Windows 10 u 11.
 - Python 3.10 o superior.
 - Conexión a Internet para consultar PokéAPI.
-- Navegador moderno: Chrome, Edge o Firefox.
+- Navegador moderno.
 
 Comprueba Python desde PowerShell:
 
@@ -143,7 +141,6 @@ En el dashboard puedes buscar:
 - Por nombre completo: `pikachu`.
 - Por número: `25`.
 
-La búsqueda se realiza automáticamente después de 300 milisegundos de dejar de escribir.
 
 ### Ver detalles
 
