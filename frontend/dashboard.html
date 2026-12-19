@@ -3,46 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokédex</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <title>Pokédex · Explorador</title>
+  <script src="js/theme.js?v=4"></script>
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 <header class="topbar">
-  <div class="topbar__brand">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#14213d" stroke-width="7"/>
-      <path d="M4 50a46 46 0 0 1 92 0z" fill="#9d0c24" stroke="#14213d" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M4 50h92" stroke="#14213d" stroke-width="7"/>
-      <circle cx="50" cy="50" r="13" fill="#fff" stroke="#14213d" stroke-width="7"/>
-    </svg>
-    Pokédex
-  </div>
-  <div class="topbar__user">
-    <span id="user-name"></span>
-    <button class="btn btn--ghost" id="logout">Cerrar sesión</button>
+  <div class="topbar__inner">
+    <div class="topbar__brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#181b20" stroke-width="7"/>
+        <path d="M4 50a46 46 0 0 1 92 0z" fill="#d62839" stroke="#181b20" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M4 50h92" stroke="#181b20" stroke-width="7"/>
+        <circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#181b20" stroke-width="7"/>
+      </svg>
+      <span>Pokédex</span>
+      <span class="topbar__badge">Nacional</span>
+    </div>
+    <div class="topbar__user">
+      <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false">
+        <span aria-hidden="true">🌙</span><span>Modo noche</span>
+      </button>
+      <span class="user-pill" id="user-name"></span>
+      <button class="btn btn--outline" id="logout">Cerrar sesión</button>
+    </div>
   </div>
 </header>
 
 <main class="main">
-  <section class="search">
-    <h2>Busca un Pokémon</h2>
-    <label for="q" class="hint">Por nombre (parcial) o número, por ejemplo «char» o «25».</label>
-    <input id="q" type="search" placeholder="pikachu" autocomplete="off">
-    <div class="status" id="status" role="status" aria-live="polite"></div>
+  <section class="search-card">
+    <div class="search-card__head">
+      <h2>Explora el universo Pokémon</h2>
+      <span class="hint">Busca por nombre (ej. «raichu», «charizard») o número</span>
+    </div>
+
+    <div class="search-input-wrap">
+      <input id="q" type="search" placeholder="pikachu, charizard, 25..." autocomplete="off" aria-label="Buscar Pokémon">
+      <button type="button" class="clear-btn" id="clear-q" hidden aria-label="Limpiar búsqueda">×</button>
+    </div>
+
+    <div class="regions" id="region-filters" role="group" aria-label="Filtrar por generación y región">
+      <button type="button" class="chip" data-region="" aria-pressed="true">Todas</button>
+      <button type="button" class="chip" data-region="kanto" aria-pressed="false">Gen I · Kanto</button>
+      <button type="button" class="chip" data-region="johto" aria-pressed="false">Gen II · Johto</button>
+      <button type="button" class="chip" data-region="hoenn" aria-pressed="false">Gen III · Hoenn</button>
+      <button type="button" class="chip" data-region="sinnoh" aria-pressed="false">Gen IV · Sinnoh</button>
+      <button type="button" class="chip" data-region="teselia" aria-pressed="false">Gen V · Teselia (Unova)</button>
+      <button type="button" class="chip" data-region="kalos" aria-pressed="false">Gen VI · Kalos</button>
+      <button type="button" class="chip" data-region="alola" aria-pressed="false">Gen VII · Alola</button>
+      <button type="button" class="chip" data-region="galar" aria-pressed="false">Gen VIII · Galar (e Hisui)</button>
+      <button type="button" class="chip" data-region="paldea" aria-pressed="false">Gen IX · Paldea</button>
+    </div>
   </section>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
 
   <section class="grid" id="grid" aria-busy="false"></section>
 
   <nav class="pager" id="pager" hidden aria-label="Paginación">
-    <button class="btn" id="prev">Anterior</button>
+    <button class="btn btn--outline" id="prev">Anterior</button>
     <span id="page-info"></span>
-    <button class="btn" id="next">Siguiente</button>
+    <button class="btn btn--outline" id="next">Siguiente</button>
   </nav>
 </main>
 
 <dialog id="modal" aria-labelledby="m-title"></dialog>
 
-<script src="js/api.js"></script>
-<script src="js/dashboard.js"></script>
+<script src="js/api.js?v=4"></script>
+<script src="js/dashboard.js?v=4"></script>
 </body>
 </html>

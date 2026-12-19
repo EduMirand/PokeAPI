@@ -47,7 +47,7 @@ El frontend envía y recibe datos normalmente en formato JSON. Las rutas de aute
 | `POST` | `/api/auth/register` | No | Registra un usuario |
 | `POST` | `/api/auth/login` | No | Verifica credenciales y entrega un token |
 | `GET` | `/api/auth/me` | Sí | Devuelve los datos del usuario autenticado |
-| `GET` | `/api/pokemon?q=&page=` | Sí | Busca y pagina Pokémon |
+| `GET` | `/api/pokemon?q=&region=&page=` | Sí | Busca, filtra por región y pagina Pokémon |
 | `GET` | `/api/pokemon/{name}` | Sí | Consulta el detalle de un Pokémon |
 
 Las rutas usan prefijos para organizarse:
@@ -73,7 +73,7 @@ Authorization: Bearer <token>
 
 El token incluye el identificador del usuario y una fecha de expiración. Por defecto vence después de 60 minutos. El backend comprueba su firma y expiración en cada ruta protegida; también confirma que el usuario siga existiendo.
 
-El token se firma con `SECRET_KEY`. La clave predeterminada es para desarrollo y debe cambiarse antes de desplegar la aplicación públicamente.
+El token se firma con `SECRET_KEY` (cargada desde `.env` o variables de entorno; debe tener al menos 32 caracteres).
 
 ### Respuesta cuando falta o no es válido
 
@@ -130,7 +130,7 @@ Validaciones:
 
 - `first_name` y `last_name` son obligatorios; se quitan espacios de los extremos y deben tener entre 1 y 60 caracteres.
 - `email` debe tener formato válido. Se eliminan espacios de los extremos y se convierte a minúsculas.
-- `password` debe tener al menos 8 caracteres, incluir letras y números y no superar 72 bytes.
+- `password` debe tener al menos 8 caracteres, sin espacios, incluir mayúscula, minúscula, número y carácter especial, y no superar 72 bytes.
 - `confirm_password` debe coincidir con `password`.
 - No se permite registrar un correo que ya esté en uso.
 
@@ -224,7 +224,7 @@ Todas las rutas bajo `/api/pokemon` requieren autenticación. La información de
 ### 6.1 Buscar y listar Pokémon
 
 ```http
-GET /api/pokemon?q={texto}&page={numero}
+GET /api/pokemon?q={texto}&region={region}&page={numero}
 Authorization: Bearer <token>
 ```
 
@@ -233,6 +233,7 @@ Parámetros de consulta:
 | Parámetro | Predeterminado | Restricciones | Función |
 |---|---:|---|---|
 | `q` | cadena vacía | Máximo 50 caracteres | Busca por coincidencia parcial del nombre o por número exacto |
+| `region` | cadena vacía | Máximo 30 caracteres | Filtra por región o generación (`kanto`, `johto`, ..., `hisui`, `paldea`) |
 | `page` | `1` | Debe ser mayor o igual a 1 | Número de página |
 
 Cada página contiene hasta 12 Pokémon.
@@ -342,13 +343,28 @@ Si PokéAPI no responde o devuelve un error de red, el backend responde `502 Bad
 |---|---|
 | `id` | Número de Pokédex |
 | `name` | Nombre normalizado por PokéAPI |
+| `species_name` | Nombre de la especie base (usado también para formas Mega, Gmax y regionales) |
 | `image` | Imagen oficial; usa otra imagen disponible como alternativa |
+| `shiny_image` | Imagen oficial/sprite en variante Shiny o `null` |
+| `cry_url` | URL del audio de grito (`cries.latest` / `legacy`) o `null` |
 | `types` | Lista de tipos, por ejemplo `["electric"]` |
 | `height` | Altura en metros; PokéAPI entrega decímetros y el backend divide entre 10 |
 | `weight` | Peso en kilogramos; PokéAPI entrega hectogramos y el backend divide entre 10 |
 | `base_experience` | Experiencia base o `null` si PokéAPI no la proporciona |
 | `abilities` | Lista de nombres de habilidades |
+| `hidden_abilities` | Lista de habilidades ocultas |
 | `stats` | Estadísticas base indexadas por el nombre de cada estadística |
+| `stats_total` | Suma total de las estadísticas base |
+| `moves_count` | Cantidad total de movimientos que aprende el Pokémon |
+| `description` | Descripción Pokédex exclusivamente en español o `null` |
+| `category` | Categoría en español (ej. `Pokémon Ratón`) o `null` |
+| `generation` | Generación (ej. `Generación I`) |
+| `region` | Región principal o de la forma regional (ej. `Kanto`, `Alola`) |
+| `origin_region` | Región de origen de la especie base |
+| `form_label` | Etiqueta de forma especial (`Forma Alola`, `Megaevolución`, `Gigamax`, etc.) o `null` |
+| `classification` | Clasificación (`Estándar`, `Legendario`, `Mítico`, `Bebé`) |
+| `habitat` | Hábitat traducido al español o `null` |
+| `egg_groups` | Lista de grupos huevo en español |
 
 ## 7. Validación y formato de errores
 

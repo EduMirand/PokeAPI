@@ -28,10 +28,11 @@ El sistema ofrece dos áreas principales:
    - Cierre de sesión.
 
 2. **Pokédex**
-   - Búsqueda por nombre parcial o número.
+   - Búsqueda por nombre parcial o número y filtro por región/generación.
    - Paginación de resultados.
-   - Tarjetas con imagen, número, nombre y tipos.
-   - Ventana con altura, peso, experiencia, habilidades y estadísticas.
+   - Tarjetas con imagen, número, nombre, región/generación, insignia de forma y tipos.
+   - Ventana con descripción en español (unificada para formas Mega, Gigamax y regionales), altura, peso, experiencia, hábitat, grupos huevo, movimientos, habilidades, variante Shiny, grito y estadísticas.
+   - Tema visual claro editorial con soporte de Modo Noche.
 
 Las páginas web están conectadas al backend FastAPI y se sirven desde el mismo servidor, por lo que no requiere configurar CORS.
 
@@ -123,7 +124,7 @@ La respuesta esperada de `/api/health` es:
 1. Abre http://127.0.0.1:8000.
 2. Selecciona **Crear cuenta**.
 3. Completa nombre, apellido y correo.
-4. La contraseña debe tener al menos 8 caracteres e incluir letras y números.
+4. La contraseña debe tener al menos 8 caracteres, sin espacios, incluir mayúscula, minúscula, número y carácter especial.
 5. Confirma la contraseña y selecciona **Crear cuenta**.
 
 ### Iniciar sesión
@@ -223,7 +224,7 @@ Ejemplo: `q=char&page=1` busca nombres que contengan `char`. Con `q=25` busca el
 | `POST` | `/api/auth/register` | Público | Crea una cuenta |
 | `POST` | `/api/auth/login` | Público | Devuelve JWT y datos del usuario |
 | `GET` | `/api/auth/me` | JWT | Devuelve el usuario autenticado |
-| `GET` | `/api/pokemon?q=&page=` | JWT | Lista o busca Pokémon paginados |
+| `GET` | `/api/pokemon?q=&region=&page=` | JWT | Lista, filtra por región o busca Pokémon paginados |
 | `GET` | `/api/pokemon/{nombre}` | JWT | Devuelve el detalle de un Pokémon |
 
 ### Registrar
@@ -292,11 +293,11 @@ Respuesta simplificada:
 
 ## Configuración
 
-La configuración predeterminada se encuentra en `backend/app/config.py`.
+La configuración se carga automáticamente desde `.env` (ver `.env.example`) y `backend/app/config.py`.
 
 | Variable | Valor predeterminado | Uso |
 |---|---|---|
-| `SECRET_KEY` | Clave de desarrollo no segura | Firma y verifica los JWT |
+| `SECRET_KEY` | Clave segura generada en sesión si no se define | Firma y verifica los JWT (≥ 32 caracteres recomendado) |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `60` | Duración de la sesión |
 | `DATABASE_URL` | `sqlite:///./app.db` | Ruta o motor de la base de datos |
 

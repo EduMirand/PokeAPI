@@ -30,8 +30,16 @@ class UserCreate(BaseModel):
             raise ValueError("La contraseña debe tener al menos 8 caracteres")
         if len(v.encode()) > 72:
             raise ValueError("La contraseña no puede superar 72 bytes")
-        if not re.search(r"[A-Za-z]", v) or not re.search(r"\d", v):
-            raise ValueError("La contraseña debe incluir letras y números")
+        if re.search(r"\s", v):
+            raise ValueError("La contraseña no puede contener espacios")
+        if not re.search(r"[A-Z]", v):
+            raise ValueError("La contraseña debe incluir al menos una letra mayúscula")
+        if not re.search(r"[a-z]", v):
+            raise ValueError("La contraseña debe incluir al menos una letra minúscula")
+        if not re.search(r"\d", v):
+            raise ValueError("La contraseña debe incluir al menos un número")
+        if not re.search(r"[^A-Za-z0-9\s]", v):
+            raise ValueError("La contraseña debe incluir al menos un carácter especial")
         return v
 
     @model_validator(mode="after")

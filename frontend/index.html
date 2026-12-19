@@ -4,25 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pokédex · Iniciar sesión</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js?v=2"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 <main class="auth">
   <section class="auth__brand">
-    <svg class="ball" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="#fff" stroke="#14213d" stroke-width="6"/>
-      <path d="M4 50a46 46 0 0 1 92 0z" fill="#9d0c24" stroke="#14213d" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M4 50h92" stroke="#14213d" stroke-width="6"/>
-      <circle cx="50" cy="50" r="13" fill="#fff" stroke="#14213d" stroke-width="6"/>
-      <circle cx="50" cy="50" r="5" fill="#f5b700"/>
-    </svg>
     <div>
-      <h1>Tu Pokédex personal</h1>
-      <p>Entra para buscar Pokémon por nombre o número, con datos en vivo de PokéAPI.</p>
+      <span class="auth__eyebrow">Edición Nacional · PokéAPI</span>
+    </div>
+
+    <svg class="ball" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#181b20" stroke-width="5"/>
+      <path d="M4 50a46 46 0 0 1 92 0z" fill="#d62839" stroke="#181b20" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M4 50h92" stroke="#181b20" stroke-width="5"/>
+      <circle cx="50" cy="50" r="13" fill="#ffffff" stroke="#181b20" stroke-width="5"/>
+      <circle cx="50" cy="50" r="5" fill="#d99b00"/>
+    </svg>
+
+    <div>
+      <h1>Tu Pokédex editorial personal</h1>
+      <p>Explora Pokémon por región y generación, descubre sus formas Mega, Gigamax o regionales y consulta sus estadísticas en tiempo real.</p>
+    </div>
+
+    <div class="auth__highlights">
+      <span class="pill-muted">9 generaciones</span>
+      <span class="pill-muted">Formas regionales y Mega</span>
+      <span class="pill-muted">Modo día y noche</span>
     </div>
   </section>
 
   <section class="auth__panel">
+    <div class="auth__top-actions">
+      <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false">
+        <span aria-hidden="true">🌙</span><span>Modo noche</span>
+      </button>
+    </div>
+
     <div class="auth__box">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
@@ -33,14 +51,17 @@
 
       <form id="form-login" novalidate aria-labelledby="tab-login">
         <label>Correo electrónico
-          <input type="email" name="email" autocomplete="email" required>
+          <input type="email" name="email" autocomplete="email" placeholder="entrenador@ejemplo.com" required>
           <span class="field-error" data-for="email"></span>
         </label>
         <label>Contraseña
-          <input type="password" name="password" autocomplete="current-password" required>
+          <div class="pw-field">
+            <input type="password" name="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" data-toggle-pw aria-label="Mostrar contraseña">Ver</button>
+          </div>
           <span class="field-error" data-for="password"></span>
         </label>
-        <button class="btn" type="submit">Iniciar sesión</button>
+        <button class="btn btn--accent" type="submit">Iniciar sesión</button>
       </form>
 
       <form id="form-register" novalidate hidden aria-labelledby="tab-register">
@@ -55,24 +76,44 @@
           </label>
         </div>
         <label>Correo electrónico
-          <input type="email" name="email" autocomplete="email" required>
+          <input type="email" name="email" autocomplete="email" placeholder="entrenador@ejemplo.com" required>
           <span class="field-error" data-for="email"></span>
         </label>
         <label>Contraseña
-          <input type="password" name="password" autocomplete="new-password" required>
-          <span class="hint">Mínimo 8 caracteres, con letras y números.</span>
+          <div class="pw-field">
+            <input type="password" name="password" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle" data-toggle-pw aria-label="Mostrar contraseña">Ver</button>
+          </div>
+          <div class="pw-meter" id="pw-meter">
+            <div class="pw-meter__head">
+              <span>Seguridad de la clave</span>
+              <span id="pw-strength-label">Sin definir</span>
+            </div>
+            <div class="pw-meter__bar"><i id="pw-strength-fill"></i></div>
+            <ul class="pw-rules" id="pw-rules">
+              <li data-rule="len">8+ caracteres</li>
+              <li data-rule="upper">1 mayúscula</li>
+              <li data-rule="lower">1 minúscula</li>
+              <li data-rule="digit">1 número</li>
+              <li data-rule="special">1 carácter especial</li>
+              <li data-rule="nospace">Sin espacios</li>
+            </ul>
+          </div>
           <span class="field-error" data-for="password"></span>
         </label>
         <label>Confirmar contraseña
-          <input type="password" name="confirm_password" autocomplete="new-password" required>
+          <div class="pw-field">
+            <input type="password" name="confirm_password" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle" data-toggle-pw aria-label="Mostrar contraseña">Ver</button>
+          </div>
           <span class="field-error" data-for="confirm_password"></span>
         </label>
-        <button class="btn" type="submit">Crear cuenta</button>
+        <button class="btn btn--accent" type="submit">Crear cuenta</button>
       </form>
     </div>
   </section>
 </main>
-<script src="js/api.js"></script>
-<script src="js/auth.js"></script>
+<script src="js/api.js?v=2"></script>
+<script src="js/auth.js?v=2"></script>
 </body>
 </html>

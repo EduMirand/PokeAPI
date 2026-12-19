@@ -1,0 +1,6 @@
+- mas características de los pokemon
+- mostrar generación / regiones
+- validación la clave de los usuarios
+- que tenga secret key
+- los pokémones que tenga forma gmax, megaevo, forma alola se presenten la descripción del mismo Pokémon (algo por ejemplo como lo que pasa con raichu)
+- Darle otro estilo al frontend
